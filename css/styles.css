@@ -1,0 +1,516 @@
+/* ============================================
+   CV STYLES - A4 EXACTO (210mm x 297mm)
+   ============================================ */
+
+:root {
+    --color-primary: #3b82f6;
+    --color-accent: #0ea5e9;
+    --color-sidebar: #1e293b;
+    --color-sidebar-hover: #334155;
+    --color-text-dark: #1f2937;
+    --color-text-light: #4b5563;
+    --color-border: #e5e7eb;
+    --color-white: #ffffff;
+    --page-width: 210mm;
+    --page-height: 297mm;
+    --sidebar-width: 72mm;
+    --main-width: 138mm;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    font-size: 10px;
+}
+
+body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    background-color: #f3f4f6;
+    color: var(--color-text-dark);
+    line-height: 1.4;
+}
+
+/* === BOTÓN EXPORTAR === */
+.export-btn {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 12px 20px;
+    background: linear-gradient(135deg, #dc2626, #b91c1c);
+    color: white;
+    border: none;
+    border-radius: 50px;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    box-shadow: 0 4px 15px rgba(220, 38, 38, 0.4);
+    transition: all 0.3s ease;
+    z-index: 1000;
+}
+
+.export-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(220, 38, 38, 0.5);
+}
+
+/* === PÁGINA A4 === */
+.cv-container {
+    width: var(--page-width);
+    height: var(--page-height);
+    margin: 20px auto;
+    background: var(--color-white);
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.15);
+    overflow: hidden;
+    display: flex;
+}
+
+.cv-layout {
+    display: flex;
+    width: 100%;
+    height: 100%;
+}
+
+/* === SIDEBAR === */
+.sidebar {
+    width: var(--sidebar-width);
+    height: var(--page-height);
+    background: linear-gradient(180deg, var(--color-sidebar) 0%, #0f172a 100%);
+    color: white;
+    padding: 8mm 5mm;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    flex-shrink: 0;
+}
+
+.profile-photo {
+    width: 38mm;
+    height: 38mm;
+    border-radius: 50%;
+    border: 2.5px solid var(--color-accent);
+    object-fit: cover;
+    display: block;
+    margin: 0 auto 6mm;
+    flex-shrink: 0;
+}
+
+.sidebar-section {
+    margin-bottom: 6mm;
+    flex-shrink: 0;
+}
+
+.sidebar-title {
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--color-accent);
+    margin-bottom: 3mm;
+    font-weight: 600;
+    border-bottom: 1px solid rgba(14, 165, 233, 0.3);
+    padding-bottom: 1.5mm;
+}
+
+/* === CONTACTO === */
+.contact-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 2.5mm;
+    margin-bottom: 2.5mm;
+    font-size: 0.8rem;
+    color: #cbd5e1;
+    line-height: 1.4;
+}
+
+.contact-item i {
+    width: 3.5mm;
+    color: var(--color-accent);
+    font-size: 0.8rem;
+    flex-shrink: 0;
+    margin-top: 0.5mm;
+}
+
+.contact-item span {
+    word-break: break-word;
+}
+
+/* === SKILLS === */
+.skill-category {
+    margin-bottom: 4mm;
+}
+
+.skill-category-title {
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: #e2e8f0;
+    margin-bottom: 2mm;
+}
+
+.skill-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.5mm;
+}
+
+.skill-tag {
+    background: var(--color-sidebar-hover);
+    color: #94a3b8;
+    padding: 1.2mm 2.5mm;
+    border-radius: 2mm;
+    font-size: 0.7rem;
+    font-weight: 500;
+}
+
+/* === IDIOMAS === */
+.language-item {
+    margin-bottom: 3mm;
+}
+
+.language-name {
+    font-size: 0.8rem;
+    color: #e2e8f0;
+    display: flex;
+    align-items: center;
+    gap: 2mm;
+}
+
+.language-name i {
+    font-size: 0.4rem;
+    color: var(--color-accent);
+}
+
+.language-level {
+    font-size: 0.7rem;
+    color: #94a3b8;
+    margin-left: 4mm;
+}
+
+/* === CONTENIDO PRINCIPAL === */
+.main-content {
+    width: var(--main-width);
+    height: var(--page-height);
+    padding: 8mm 7mm 6mm 7mm;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    flex-shrink: 0;
+}
+
+.header-section {
+    margin-bottom: 5mm;
+    padding-bottom: 4mm;
+    border-bottom: 2px solid var(--color-border);
+    flex-shrink: 0;
+}
+
+.name {
+    font-size: 2.6rem;
+    font-weight: 700;
+    background: linear-gradient(135deg, var(--color-primary), var(--color-accent));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    line-height: 1.1;
+}
+
+.title {
+    font-size: 1.2rem;
+    color: var(--color-text-light);
+    font-weight: 500;
+    margin-top: 2mm;
+}
+
+/* === SECCIONES === */
+.section {
+    margin-bottom: 5mm;
+    flex-shrink: 0;
+}
+
+.section-title {
+    font-size: 1rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.02em;
+    color: var(--color-primary);
+    margin-bottom: 3mm;
+    display: flex;
+    align-items: center;
+    gap: 2mm;
+    border-bottom: 1.5px solid var(--color-primary);
+    padding-bottom: 1.5mm;
+}
+
+.section-title i {
+    font-size: 1rem;
+}
+
+/* === PERFIL === */
+.profile-text {
+    color: var(--color-text-light);
+    font-size: 0.9rem;
+    line-height: 1.6;
+    text-align: justify;
+}
+
+/* === EXPERIENCIA === */
+.experience-item {
+    position: relative;
+    padding-left: 4mm;
+    margin-bottom: 3mm;
+    border-left: 2px solid var(--color-border);
+}
+
+.experience-item::before {
+    content: '';
+    position: absolute;
+    left: -2mm;
+    top: 0.5mm;
+    width: 3mm;
+    height: 3mm;
+    background: var(--color-primary);
+    border-radius: 50%;
+}
+
+.job-title {
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--color-text-dark);
+    line-height: 1.2;
+}
+
+.company {
+    font-size: 0.9rem;
+    color: var(--color-primary);
+    font-weight: 500;
+}
+
+.date-location {
+    font-size: 0.8rem;
+    color: var(--color-text-light);
+    margin: 1.5mm 0 2.5mm 0;
+    display: flex;
+    gap: 5mm;
+}
+
+.date-location span {
+    display: flex;
+    align-items: center;
+    gap: 1.5mm;
+}
+
+.responsibilities {
+    list-style: none;
+}
+
+.responsibilities li {
+    position: relative;
+    padding-left: 4mm;
+    margin-bottom: 1.8mm;
+    font-size: 0.85rem;
+    color: var(--color-text-light);
+    line-height: 1.5;
+}
+
+.responsibilities li::before {
+    content: '\25B8';
+    position: absolute;
+    left: 0;
+    color: var(--color-accent);
+    font-size: 0.75rem;
+}
+
+/* === PROYECTOS === */
+.projects-title {
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--color-text-dark);
+    margin: 4mm 0 3mm 0;
+    display: flex;
+    align-items: center;
+    gap: 2mm;
+}
+
+.projects-title i {
+    color: var(--color-primary);
+}
+
+.projects-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 3mm;
+}
+
+.project-card {
+    background: #f8fafc;
+    border: 0.5px solid var(--color-border);
+    border-radius: 2mm;
+    padding: 3mm;
+}
+
+.project-card h4 {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--color-text-dark);
+    margin-bottom: 1.5mm;
+    display: flex;
+    align-items: center;
+    gap: 2mm;
+}
+
+.project-card h4 i {
+    color: var(--color-accent);
+    font-size: 0.8rem;
+}
+
+.project-card p {
+    font-size: 0.75rem;
+    color: var(--color-text-light);
+    line-height: 1.4;
+}
+
+/* === EDUCACIÓN === */
+.education-item {
+    margin-bottom: 3mm;
+}
+
+.degree {
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--color-text-dark);
+    line-height: 1.2;
+}
+
+.institution {
+    font-size: 0.9rem;
+    color: var(--color-primary);
+    font-weight: 500;
+}
+
+.education-date {
+    font-size: 0.8rem;
+    color: var(--color-text-light);
+    margin: 1.5mm 0 3mm 0;
+    display: flex;
+    align-items: center;
+    gap: 1.5mm;
+}
+
+/* === LOGROS === */
+.achievements {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 2mm;
+}
+
+.achievement-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 1.5mm;
+    background: linear-gradient(135deg, #fef3c7, #fde68a);
+    color: #92400e;
+    padding: 1.5mm 3mm;
+    border-radius: 2.5mm;
+    font-size: 0.7rem;
+    font-weight: 500;
+}
+
+.achievement-badge i {
+    color: #f59e0b;
+    font-size: 0.65rem;
+}
+
+/* === SOFT SKILLS === */
+.soft-skills-list {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2.5mm 4mm;
+}
+
+.soft-skill-item {
+    display: flex;
+    align-items: center;
+    gap: 2mm;
+    font-size: 0.85rem;
+    color: var(--color-text-light);
+}
+
+.soft-skill-item i {
+    color: var(--color-accent);
+    font-size: 0.7rem;
+}
+
+/* ============================================
+   IMPRESIÓN / PDF
+   ============================================ */
+@media print {
+    @page {
+        size: A4;
+        margin: 0;
+    }
+
+    html, body {
+        width: 210mm;
+        height: 297mm;
+        margin: 0;
+        padding: 0;
+    }
+
+    body {
+        background: white;
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+    }
+
+    .cv-container {
+        margin: 0;
+        box-shadow: none;
+        width: 210mm;
+        height: 297mm;
+    }
+
+    .sidebar {
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+    }
+
+    .no-print {
+        display: none !important;
+    }
+}
+
+/* === RESPONSIVE WEB === */
+@media screen and (max-width: 900px) {
+    .cv-container {
+        width: 100%;
+        height: auto;
+        margin: 0;
+        flex-direction: column;
+    }
+
+    .cv-layout {
+        flex-direction: column;
+    }
+
+    .sidebar {
+        width: 100%;
+        height: auto;
+        padding: 20px;
+    }
+
+    .main-content {
+        width: 100%;
+        height: auto;
+        padding: 20px;
+    }
+
+    .export-btn span {
+        display: none;
+    }
+}

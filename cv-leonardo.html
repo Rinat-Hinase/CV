@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CV - Leonardo Espinoza Mares</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <button id="exportBtn" class="export-btn no-print" onclick="exportToPDF()">
+        <i class="fas fa-file-pdf"></i>
+        <span>Exportar PDF</span>
+    </button>
+
+    <div class="cv-container" id="cv-content">
+        <div class="cv-layout">
+            <!-- SIDEBAR -->
+            <aside class="sidebar">
+                <img src="img/profile.png" alt="Leonardo Espinoza Mares" class="profile-photo">
+
+                <div class="sidebar-section">
+                    <h3 class="sidebar-title">Contacto</h3>
+                    <div class="contact-item">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <span>Zamora, Michoacán, México</span>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fas fa-phone"></i>
+                        <span>+52 351 307 7604</span>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fas fa-envelope"></i>
+                        <span>leonardoespinozamares@gmail.com</span>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fab fa-github"></i>
+                        <span>github.com/Rinat-Hinase</span>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fab fa-linkedin"></i>
+                        <span>linkedin.com/in/leonespinoza</span>
+                    </div>
+                </div>
+
+                <div class="sidebar-section">
+                    <h3 class="sidebar-title">Habilidades Técnicas</h3>
+                    <div class="skill-category">
+                        <h4 class="skill-category-title">Lenguajes</h4>
+                        <div class="skill-tags">
+                            <span class="skill-tag">JavaScript</span>
+                            <span class="skill-tag">C#</span>
+                            <span class="skill-tag">Python</span>
+                            <span class="skill-tag">SQL</span>
+                            <span class="skill-tag">C++</span>
+                            <span class="skill-tag">Java</span>
+                        </div>
+                    </div>
+                    <div class="skill-category">
+                        <h4 class="skill-category-title">Frontend</h4>
+                        <div class="skill-tags">
+                            <span class="skill-tag">React</span>
+                            <span class="skill-tag">Next.js</span>
+                            <span class="skill-tag">React Native</span>
+                            <span class="skill-tag">HTML/CSS</span>
+                        </div>
+                    </div>
+                    <div class="skill-category">
+                        <h4 class="skill-category-title">Backend & APIs</h4>
+                        <div class="skill-tags">
+                            <span class="skill-tag">Node.js</span>
+                            <span class="skill-tag">Express.js</span>
+                            <span class="skill-tag">REST APIs</span>
+                            <span class="skill-tag">Prisma</span>
+                        </div>
+                    </div>
+                    <div class="skill-category">
+                        <h4 class="skill-category-title">Bases de Datos</h4>
+                        <div class="skill-tags">
+                            <span class="skill-tag">SQL Server</span>
+                            <span class="skill-tag">Azure SQL</span>
+                            <span class="skill-tag">Firebase</span>
+                            <span class="skill-tag">Supabase</span>
+                        </div>
+                    </div>
+                    <div class="skill-category">
+                        <h4 class="skill-category-title">Herramientas</h4>
+                        <div class="skill-tags">
+                            <span class="skill-tag">Git</span>
+                            <span class="skill-tag">Azure DevOps</span>
+                            <span class="skill-tag">SAP B1</span>
+                            <span class="skill-tag">Power Automate</span>
+                            <span class="skill-tag">SharePoint</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="sidebar-section">
+                    <h3 class="sidebar-title">Idiomas</h3>
+                    <div class="language-item">
+                        <div class="language-name"><i class="fas fa-circle"></i> Español</div>
+                        <div class="language-level">Nativo</div>
+                    </div>
+                    <div class="language-item">
+                        <div class="language-name"><i class="fas fa-circle"></i> Inglés</div>
+                        <div class="language-level">Basic–Intermediate (Technical Reading & Writing)</div>
+                    </div>
+                </div>
+
+                <div class="sidebar-section">
+                    <h3 class="sidebar-title">Metodologías</h3>
+                    <div class="skill-tags">
+                        <span class="skill-tag">Scrum</span>
+                        <span class="skill-tag">Desarrollo Ágil</span>
+                        <span class="skill-tag">Sprints</span>
+                    </div>
+                </div>
+
+                <div class="sidebar-section">
+                    <h3 class="sidebar-title">Adicional</h3>
+                    <div class="contact-item">
+                        <i class="fas fa-clock"></i>
+                        <span>Disponibilidad inmediata</span>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fas fa-file-alt"></i>
+                        <span>Carta de recomendación disponible</span>
+                    </div>
+                </div>
+            </aside>
+
+            <!-- CONTENIDO PRINCIPAL -->
+            <main class="main-content">
+                <header class="header-section">
+                    <h1 class="name">Leonardo Espinoza Mares</h1>
+                    <p class="title">Desarrollador Full Stack</p>
+                </header>
+
+                <section class="section">
+                    <h2 class="section-title"><i class="fas fa-user-tie"></i> Perfil Profesional</h2>
+                    <p class="profile-text">
+                        Desarrollador Full Stack recién egresado con experiencia en desarrollo de aplicaciones web y móviles. Especializado en JavaScript, React, Next.js y C#. Experiencia en integración de APIs, automatización empresarial y arquitecturas webhook. Ganador de competencias de programación y hackathons.
+                    </p>
+                </section>
+
+                <section class="section">
+                    <h2 class="section-title"><i class="fas fa-briefcase"></i> Experiencia Laboral</h2>
+                    <div class="experience-item">
+                        <h3 class="job-title">Desarrollador de Integración Empresarial</h3>
+                        <p class="company">CompuCad S.A. de C.V. — Residente Profesional</p>
+                        <div class="date-location">
+                            <span><i class="far fa-calendar-alt"></i> Julio 2025 - Presente</span>
+                            <span><i class="fas fa-map-marker-alt"></i> Remoto</span>
+                        </div>
+                        <ul class="responsibilities">
+                            <li>Diseñé sistema integral de automatización de pedidos integrando SharePoint, Power Automate, Node.js y SAP Business One</li>
+                            <li>Desarrollé arquitectura webhook con Node.js y Express.js para procesar solicitudes HTTP POST hacia Azure SQL</li>
+                            <li>Construí flujo automatizado de 44 pasos en Power Automate orquestando múltiples servicios empresariales</li>
+                            <li>Implementé integración con SAP Business One mediante DLL nativo para creación automática de órdenes</li>
+                            <li>Diseñé esquema de base de datos en Azure SQL con stored procedures y triggers para auditoría</li>
+                            <li>Apliqué metodología Scrum con sprints de dos semanas durante 9 sprints</li>
+                        </ul>
+                    </div>
+
+                    <h3 class="projects-title"><i class="fas fa-code"></i> Proyectos Adicionales</h3>
+                    <div class="projects-grid">
+                        <div class="project-card">
+                            <h4><i class="fas fa-cash-register"></i> Sistema POS Ferretería</h4>
+                            <p>Punto de venta con gestión de inventario y reportes</p>
+                        </div>
+                        <div class="project-card">
+                            <h4><i class="fas fa-utensils"></i> Sistema Restaurantes</h4>
+                            <p>Plataforma con menú QR y pedidos en tiempo real</p>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="section">
+                    <h2 class="section-title"><i class="fas fa-graduation-cap"></i> Educación</h2>
+                    <div class="education-item">
+                        <h3 class="degree">Ingeniería en Sistemas Computacionales</h3>
+                        <p class="institution">Instituto Tecnológico de Estudios Superiores de Zamora</p>
+                        <p class="education-date"><i class="far fa-calendar-alt"></i> Agosto 2021 - Enero 2026 | Graduación: Marzo 2026</p>
+                        <div class="achievements">
+                            <span class="achievement-badge"><i class="fas fa-trophy"></i> 1er Lugar - Programación 2023</span>
+                            <span class="achievement-badge"><i class="fas fa-medal"></i> 2do Lugar - Programación 2024</span>
+                            <span class="achievement-badge"><i class="fas fa-award"></i> Hackathon Compucad 2025</span>
+                            <span class="achievement-badge"><i class="fas fa-certificate"></i> Congreso Internacional CC</span>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="section">
+                    <h2 class="section-title"><i class="fas fa-users"></i> Habilidades Blandas</h2>
+                    <div class="soft-skills-list">
+                        <div class="soft-skill-item"><i class="fas fa-check-circle"></i> Metodología Ágil (Scrum)</div>
+                        <div class="soft-skill-item"><i class="fas fa-check-circle"></i> Trabajo en equipo</div>
+                        <div class="soft-skill-item"><i class="fas fa-check-circle"></i> Comunicación efectiva</div>
+                        <div class="soft-skill-item"><i class="fas fa-check-circle"></i> Adaptabilidad tecnológica</div>
+                        <div class="soft-skill-item"><i class="fas fa-check-circle"></i> Resolución de problemas</div>
+                        <div class="soft-skill-item"><i class="fas fa-check-circle"></i> Trabajo remoto</div>
+                    </div>
+                </section>
+            </main>
+        </div>
+    </div>
+
+    <script src="js/export.js"></script>
+</body>
+</html>
