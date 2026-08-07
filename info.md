@@ -5,6 +5,7 @@
 📞 +52 351 307 7604  
 📧 leonardoespinozamares@gmail.com  
 
+🔗 AspireCode: https://www.aspirecode.mx  
 🔗 GitHub: https://github.com/Rinat-Hinase  
 🔗 LinkedIn: https://linkedin.com/in/leonespinoza  
 
@@ -12,9 +13,9 @@
 
 ## Perfil Profesional
 
-Desarrollador Full Stack recién egresado con experiencia en desarrollo de aplicaciones web y móviles.  
-Especializado en **JavaScript, React, Next.js y C#**.  
-Con experiencia en **integración de APIs, automatización empresarial y arquitecturas webhook**.  
+Desarrollador Full Stack con más de 3 años de experiencia acumulada construyendo software a medida: **sitios y plataformas web** —mi especialidad— y **aplicaciones nativas para Android, Windows y Linux**.  
+Actualmente desarrollo **Coolerbonum**, plataforma multi-sucursal de gestión de cámaras frías, en **Laravel y Livewire**.  
+Experiencia en **integración con SAP Business One, automatización de procesos empresariales y despliegue con contenedores**.  
 Ganador de competencias de programación y hackathons.
 
 ---
@@ -23,6 +24,8 @@ Ganador de competencias de programación y hackathons.
 
 ### Lenguajes
 - JavaScript
+- TypeScript
+- PHP
 - C#
 - Python
 - SQL
@@ -33,15 +36,20 @@ Ganador de competencias de programación y hackathons.
 - React
 - Next.js
 - React Native
+- Tailwind CSS
+- Alpine.js
 - HTML / CSS
 
 ### Backend & APIs
+- Laravel
+- Livewire
 - Node.js
 - Express.js
 - REST APIs
 - Prisma
 
 ### Bases de Datos
+- PostgreSQL
 - SQL Server
 - Azure SQL
 - Firebase
@@ -49,7 +57,10 @@ Ganador de competencias de programación y hackathons.
 
 ### Herramientas
 - Git
+- Docker
+- Vercel
 - Azure DevOps
+- Vite
 - SAP Business One
 - Power Automate
 - SharePoint
@@ -67,34 +78,48 @@ Ganador de competencias de programación y hackathons.
 
 - Scrum
 - Desarrollo Ágil
-- Trabajo por Sprints
 
 ---
 
 ## Experiencia Laboral
 
-### Desarrollador de Integración Empresarial  
-**CompuCad S.A. de C.V.** — Residente Profesional  
-📅 Julio 2025 – Presente  
+### Desarrollador Full Stack  
+**Techtivitys**  
+📅 Julio 2026 – Presente  
 🌐 Modalidad: Remoto  
 
 **Responsabilidades y logros:**
-- Diseño de sistema integral de automatización de pedidos integrando SharePoint, Power Automate, Node.js y SAP Business One.
-- Desarrollo de arquitectura webhook con Node.js y Express.js para procesamiento de solicitudes HTTP POST hacia Azure SQL.
-- Construcción de flujo automatizado de **44 pasos** en Power Automate, orquestando múltiples servicios empresariales.
-- Implementación de integración con SAP Business One mediante DLL nativo para creación automática de órdenes.
-- Diseño de esquema de base de datos en Azure SQL con stored procedures y triggers para auditoría.
-- Aplicación de metodología Scrum con sprints de dos semanas durante **9 sprints**.
+- Desarrollo de **Coolerbonum**, plataforma multi-sucursal que cubre la operación completa de cámaras frías de fruta: recepción, tarimas, etapas de frío, embarque y cobranza, con trazabilidad y firmas.
+- Implementación de la máquina de estados del flujo de planta (preenfriado, conservación, cruce de andén y embarque) con validación *fail-closed*: ninguna etapa puede saltarse si el contrato del cliente no la cubre.
+- Construcción del motor de cobranza con tarifas por contrato, reglas de 48 horas y por volumen, y productos facturados por pieza.
+- Desarrollo del módulo de contratos por cliente con vigencias, alertas, metas de cajas y alcance multi-sucursal.
+- Control de accesos por rol y PIN de autorización para operaciones sensibles, con bitácora de auditoría.
+- Generación de etiquetas QR configurables y documentos PDF (folios, firmas, facturas) con DomPDF.
 
----
+**Stack:** Laravel 12 · PHP 8.2 · Livewire · Alpine.js · Tailwind CSS · Vite
 
-## Proyectos Adicionales
+### Desarrollador Web Freelance  
+**Cuenta Propia — Fundador de AspireCode**  
+📅 2024 – Presente (en paralelo al empleo)  
+📍 Zamora, Mich. / Guadalajara, Jal.  
 
-### Sistema POS para Ferretería
-- Punto de venta con gestión de inventario y reportes.
+- Punto de venta completo para ferretería en Zamora: inventario, ventas, reportes y operación sin conexión a internet — en producción con cliente real.
+- Plataforma para restaurantes con menú QR, pedidos en tiempo real y panel de administración, **liderando un equipo de 3 desarrolladores**.
+- Sitio web profesional para docente universitario en Guadalajara: diseño, maquetación y publicación completa.
+- Productos propios: **Clipora** (https://clipora-eta.vercel.app), descarga y organización de vídeo con motor propio, y **AspireDevOps**, gestor de proyectos y tareas con asignación y seguimiento por persona.
+- Gestión completa de cliente: requerimientos, desarrollo, instalación en sitio y capacitación de usuarios no técnicos.
 
-### Sistema para Restaurantes
-- Plataforma con menú QR y pedidos en tiempo real.
+### Desarrollador de Integración Empresarial  
+**CompuCad S.A. de C.V.** — Residente Profesional  
+📅 Julio 2025 – Enero 2026  
+🌐 Modalidad: Remoto  
+
+**Responsabilidades y logros:**
+- Automatización del proceso de pedidos de extremo a extremo, **reduciendo el trabajo manual en un 90%** y liberando al equipo para tareas de mayor valor.
+- Conexión de la tienda en línea con SAP Business One mediante DLL nativo, eliminando la captura de datos a mano y los errores humanos.
+- Integración de múltiples plataformas de la empresa (tienda online, correo, SharePoint y SAP) en un solo flujo automatizado de **44 pasos**.
+- Diseño de la base de datos en Azure SQL con historial completo de auditoría: cada pedido, cambio y movimiento queda registrado.
+- Gestión del proyecto en ciclos de dos semanas durante **9 entregas**, reportando avances al equipo directivo.
 
 ---
 
@@ -115,12 +140,10 @@ Ganador de competencias de programación y hackathons.
 
 ## Habilidades Blandas
 
-- Metodología Ágil (Scrum)
+- Liderazgo de proyectos
 - Trabajo en equipo
 - Comunicación efectiva
-- Adaptabilidad tecnológica
 - Resolución de problemas
-- Trabajo remoto
 
 ---
 

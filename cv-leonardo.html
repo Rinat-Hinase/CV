@@ -4,23 +4,38 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>CV - Leonardo Espinoza Mares</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <meta name="description" content="CV de Leonardo Espinoza Mares, Desarrollador Full Stack — JavaScript, React, Next.js, C# e integración empresarial.">
+    <meta name="author" content="Leonardo Espinoza Mares">
+    <meta name="theme-color" content="#1e293b">
+    <!-- Favicon inline (monograma LE) para no pedir un archivo extra -->
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231e293b'/%3E%3Ctext x='32' y='44' font-family='Segoe UI,Arial,sans-serif' font-size='30' font-weight='700' fill='%230ea5e9' text-anchor='middle'%3ELE%3C/text%3E%3C/svg%3E">
+    <!-- Todo servido en local: el CV se ve e imprime igual sin conexión -->
+    <link rel="stylesheet" href="css/vendor/inter/inter.css">
+    <link rel="stylesheet" href="css/vendor/fontawesome/css/all.min.css">
     <link rel="stylesheet" href="css/styles.css">
 </head>
 <body>
-    <button id="exportBtn" class="export-btn no-print" onclick="exportToPDF()">
-        <i class="fas fa-file-pdf"></i>
-        <span>Exportar PDF</span>
-    </button>
+    <div class="export-dock no-print" data-html2canvas-ignore>
+        <button id="exportPdfBtn" type="button" class="export-btn export-btn--pdf"
+                title="Abre el diálogo de impresión — elige «Guardar como PDF» (Ctrl+P)">
+            <i class="fas fa-file-pdf" aria-hidden="true"></i>
+            <span>PDF</span>
+        </button>
+        <button id="exportPngBtn" type="button" class="export-btn export-btn--png"
+                title="Descarga el CV como imagen PNG en alta resolución (Ctrl+I)">
+            <i class="fas fa-image" aria-hidden="true"></i>
+            <span>PNG</span>
+        </button>
+    </div>
+
+    <div id="toast" class="toast no-print" role="status" aria-live="polite" data-html2canvas-ignore></div>
 
     <div class="cv-container" id="cv-content">
         <div class="cv-layout">
             <!-- SIDEBAR -->
             <aside class="sidebar">
-                <img src="img/profile.png" alt="Leonardo Espinoza Mares" class="profile-photo">
+                <img src="img/profile.jpg" alt="Leonardo Espinoza Mares" class="profile-photo"
+                     width="600" height="600">
 
                 <div class="sidebar-section">
                     <h3 class="sidebar-title">Contacto</h3>
@@ -30,19 +45,23 @@
                     </div>
                     <div class="contact-item">
                         <i class="fas fa-phone"></i>
-                        <span>+52 351 307 7604</span>
+                        <a href="tel:+523513077604">+52 351 307 7604</a>
                     </div>
                     <div class="contact-item">
                         <i class="fas fa-envelope"></i>
-                        <span>leonardoespinozamares@gmail.com</span>
+                        <a href="mailto:leonardoespinozamares@gmail.com">leonardoespinozamares@gmail.com</a>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fas fa-globe"></i>
+                        <a href="https://www.aspirecode.mx" target="_blank" rel="noopener">aspirecode.mx</a>
                     </div>
                     <div class="contact-item">
                         <i class="fab fa-github"></i>
-                        <span>github.com/Rinat-Hinase</span>
+                        <a href="https://github.com/Rinat-Hinase" target="_blank" rel="noopener">github.com/Rinat-Hinase</a>
                     </div>
                     <div class="contact-item">
                         <i class="fab fa-linkedin"></i>
-                        <span>linkedin.com/in/leonespinoza</span>
+                        <a href="https://linkedin.com/in/leonespinoza" target="_blank" rel="noopener">linkedin.com/in/leonespinoza</a>
                     </div>
                 </div>
 
@@ -52,6 +71,8 @@
                         <h4 class="skill-category-title">Lenguajes</h4>
                         <div class="skill-tags">
                             <span class="skill-tag">JavaScript</span>
+                            <span class="skill-tag">TypeScript</span>
+                            <span class="skill-tag">PHP</span>
                             <span class="skill-tag">C#</span>
                             <span class="skill-tag">Python</span>
                             <span class="skill-tag">SQL</span>
@@ -65,12 +86,16 @@
                             <span class="skill-tag">React</span>
                             <span class="skill-tag">Next.js</span>
                             <span class="skill-tag">React Native</span>
+                            <span class="skill-tag">Tailwind</span>
+                            <span class="skill-tag">Alpine.js</span>
                             <span class="skill-tag">HTML/CSS</span>
                         </div>
                     </div>
                     <div class="skill-category">
                         <h4 class="skill-category-title">Backend & APIs</h4>
                         <div class="skill-tags">
+                            <span class="skill-tag">Laravel</span>
+                            <span class="skill-tag">Livewire</span>
                             <span class="skill-tag">Node.js</span>
                             <span class="skill-tag">Express.js</span>
                             <span class="skill-tag">REST APIs</span>
@@ -80,6 +105,7 @@
                     <div class="skill-category">
                         <h4 class="skill-category-title">Bases de Datos</h4>
                         <div class="skill-tags">
+                            <span class="skill-tag">PostgreSQL</span>
                             <span class="skill-tag">SQL Server</span>
                             <span class="skill-tag">Azure SQL</span>
                             <span class="skill-tag">Firebase</span>
@@ -90,10 +116,20 @@
                         <h4 class="skill-category-title">Herramientas</h4>
                         <div class="skill-tags">
                             <span class="skill-tag">Git</span>
+                            <span class="skill-tag">Docker</span>
+                            <span class="skill-tag">Vercel</span>
                             <span class="skill-tag">Azure DevOps</span>
+                            <span class="skill-tag">Vite</span>
                             <span class="skill-tag">SAP B1</span>
                             <span class="skill-tag">Power Automate</span>
                             <span class="skill-tag">SharePoint</span>
+                        </div>
+                    </div>
+                    <div class="skill-category">
+                        <h4 class="skill-category-title">Metodologías</h4>
+                        <div class="skill-tags">
+                            <span class="skill-tag">Scrum</span>
+                            <span class="skill-tag">Desarrollo Ágil</span>
                         </div>
                     </div>
                 </div>
@@ -106,17 +142,16 @@
                     </div>
                     <div class="language-item">
                         <div class="language-name"><i class="fas fa-circle"></i> Inglés</div>
-                        <div class="language-level">Basic–Intermediate (Technical Reading & Writing)</div>
+                        <div class="language-level">Básico–Intermedio (lectura y escritura técnica)</div>
                     </div>
                 </div>
 
                 <div class="sidebar-section">
-                    <h3 class="sidebar-title">Metodologías</h3>
-                    <div class="skill-tags">
-                        <span class="skill-tag">Scrum</span>
-                        <span class="skill-tag">Desarrollo Ágil</span>
-                        <span class="skill-tag">Sprints</span>
-                    </div>
+                    <h3 class="sidebar-title">Habilidades Blandas</h3>
+                    <div class="soft-skill-item"><i class="fas fa-check-circle"></i> Liderazgo de proyectos</div>
+                    <div class="soft-skill-item"><i class="fas fa-check-circle"></i> Trabajo en equipo</div>
+                    <div class="soft-skill-item"><i class="fas fa-check-circle"></i> Comunicación efectiva</div>
+                    <div class="soft-skill-item"><i class="fas fa-check-circle"></i> Resolución de problemas</div>
                 </div>
 
                 <div class="sidebar-section">
@@ -127,7 +162,7 @@
                     </div>
                     <div class="contact-item">
                         <i class="fas fa-file-alt"></i>
-                        <span>Carta de recomendación disponible</span>
+                        <span>Carta de recomendación</span>
                     </div>
                 </div>
             </aside>
@@ -142,40 +177,61 @@
                 <section class="section">
                     <h2 class="section-title"><i class="fas fa-user-tie"></i> Perfil Profesional</h2>
                     <p class="profile-text">
-                        Desarrollador Full Stack recién egresado con experiencia en desarrollo de aplicaciones web y móviles. Especializado en JavaScript, React, Next.js y C#. Experiencia en integración de APIs, automatización empresarial y arquitecturas webhook. Ganador de competencias de programación y hackathons.
+                        Desarrollador Full Stack con más de 3 años de experiencia acumulada construyendo software a medida: <strong>sitios y plataformas web</strong> —mi especialidad— y <strong>aplicaciones nativas para Android, Windows y Linux</strong>. Actualmente desarrollo <strong>Coolerbonum</strong>, plataforma multi-sucursal de gestión de cámaras frías, en Laravel y Livewire. Experiencia en integración con SAP Business One, automatización de procesos empresariales y despliegue con contenedores. Ganador de competencias de programación y hackathons.
                     </p>
                 </section>
 
                 <section class="section">
                     <h2 class="section-title"><i class="fas fa-briefcase"></i> Experiencia Laboral</h2>
                     <div class="experience-item">
-                        <h3 class="job-title">Desarrollador de Integración Empresarial</h3>
-                        <p class="company">CompuCad S.A. de C.V. — Residente Profesional</p>
+                        <h3 class="job-title">Desarrollador Full Stack</h3>
+                        <p class="company">Techtivitys</p>
                         <div class="date-location">
-                            <span><i class="far fa-calendar-alt"></i> Julio 2025 - Presente</span>
+                            <span><i class="far fa-calendar-alt"></i> Julio 2026 - Presente</span>
                             <span><i class="fas fa-map-marker-alt"></i> Remoto</span>
                         </div>
                         <ul class="responsibilities">
-                            <li>Diseñé sistema integral de automatización de pedidos integrando SharePoint, Power Automate, Node.js y SAP Business One</li>
-                            <li>Desarrollé arquitectura webhook con Node.js y Express.js para procesar solicitudes HTTP POST hacia Azure SQL</li>
-                            <li>Construí flujo automatizado de 44 pasos en Power Automate orquestando múltiples servicios empresariales</li>
-                            <li>Implementé integración con SAP Business One mediante DLL nativo para creación automática de órdenes</li>
-                            <li>Diseñé esquema de base de datos en Azure SQL con stored procedures y triggers para auditoría</li>
-                            <li>Apliqué metodología Scrum con sprints de dos semanas durante 9 sprints</li>
+                            <li>Desarrollo <strong>Coolerbonum</strong>, plataforma multi-sucursal que cubre la operación completa de cámaras frías de fruta: recepción, tarimas, etapas de frío, embarque y cobranza, con trazabilidad y firmas</li>
+                            <li>Implementé la máquina de estados del flujo de planta (preenfriado, conservación, cruce de andén y embarque) con validación <em>fail-closed</em>: ninguna etapa puede saltarse si el contrato del cliente no la cubre</li>
+                            <li>Construí el motor de cobranza con tarifas por contrato, reglas de 48 horas y por volumen, y productos facturados por pieza</li>
+                            <li>Implementé control de accesos por rol y PIN de autorización para operaciones sensibles, con bitácora de auditoría</li>
+                            <li>Implementé la generación de etiquetas QR configurables y documentos PDF (folios, firmas, facturas) con DomPDF</li>
+                        </ul>
+                        <p class="tech-stack"><i class="fas fa-layer-group"></i> Laravel 12 · PHP 8.2 · Livewire · Alpine.js · Tailwind · Vite</p>
+                    </div>
+
+                    <div class="experience-item">
+                        <h3 class="job-title">Desarrollador Web Freelance</h3>
+                        <p class="company">Cuenta Propia — Fundador de AspireCode</p>
+                        <div class="date-location">
+                            <span><i class="far fa-calendar-alt"></i> 2024 - Presente</span>
+                            <span><i class="fas fa-map-marker-alt"></i> Zamora, Mich. / Guadalajara, Jal.</span>
+                        </div>
+                        <ul class="responsibilities">
+                            <li>Punto de venta completo para ferretería en Zamora: inventario, ventas, reportes y operación sin conexión a internet — en producción con cliente real</li>
+                            <li>Plataforma para restaurantes con menú QR, pedidos en tiempo real y panel de administración, <strong>liderando un equipo de 3 desarrolladores</strong></li>
+                            <li>Sitio web profesional para docente universitario en Guadalajara: diseño, maquetación y publicación completa</li>
+                            <li>Productos propios: <strong>Clipora</strong> (<a href="https://clipora-eta.vercel.app" target="_blank" rel="noopener">clipora-eta.vercel.app</a>), descarga y organización de vídeo con motor propio, y <strong>AspireDevOps</strong>, gestor de proyectos y tareas con asignación y seguimiento por persona</li>
+                            <li>Gestión completa de cliente: requerimientos, desarrollo, instalación en sitio y capacitación de usuarios no técnicos</li>
                         </ul>
                     </div>
 
-                    <h3 class="projects-title"><i class="fas fa-code"></i> Proyectos Adicionales</h3>
-                    <div class="projects-grid">
-                        <div class="project-card">
-                            <h4><i class="fas fa-cash-register"></i> Sistema POS Ferretería</h4>
-                            <p>Punto de venta con gestión de inventario y reportes</p>
+                    <div class="experience-item">
+                        <h3 class="job-title">Desarrollador de Integración Empresarial</h3>
+                        <p class="company">CompuCad S.A. de C.V. — Residente Profesional</p>
+                        <div class="date-location">
+                            <span><i class="far fa-calendar-alt"></i> Julio 2025 - Enero 2026</span>
+                            <span><i class="fas fa-map-marker-alt"></i> Remoto</span>
                         </div>
-                        <div class="project-card">
-                            <h4><i class="fas fa-utensils"></i> Sistema Restaurantes</h4>
-                            <p>Plataforma con menú QR y pedidos en tiempo real</p>
-                        </div>
+                        <ul class="responsibilities">
+                            <li>Automaticé el proceso de pedidos de extremo a extremo, <strong>reduciendo el trabajo manual en un 90%</strong> y liberando al equipo para tareas de mayor valor</li>
+                            <li>Conecté la tienda en línea con SAP Business One mediante DLL nativo, eliminando la captura de datos a mano y los errores humanos</li>
+                            <li>Integré múltiples plataformas de la empresa (tienda online, correo, SharePoint y SAP) en un solo flujo automatizado de 44 pasos</li>
+                            <li>Diseñé la base de datos en Azure SQL con historial completo de auditoría: cada pedido, cambio y movimiento queda registrado</li>
+                            <li>Gestioné el proyecto en ciclos de dos semanas durante 9 entregas, reportando avances al equipo directivo</li>
+                        </ul>
                     </div>
+
                 </section>
 
                 <section class="section">
@@ -193,21 +249,11 @@
                     </div>
                 </section>
 
-                <section class="section">
-                    <h2 class="section-title"><i class="fas fa-users"></i> Habilidades Blandas</h2>
-                    <div class="soft-skills-list">
-                        <div class="soft-skill-item"><i class="fas fa-check-circle"></i> Metodología Ágil (Scrum)</div>
-                        <div class="soft-skill-item"><i class="fas fa-check-circle"></i> Trabajo en equipo</div>
-                        <div class="soft-skill-item"><i class="fas fa-check-circle"></i> Comunicación efectiva</div>
-                        <div class="soft-skill-item"><i class="fas fa-check-circle"></i> Adaptabilidad tecnológica</div>
-                        <div class="soft-skill-item"><i class="fas fa-check-circle"></i> Resolución de problemas</div>
-                        <div class="soft-skill-item"><i class="fas fa-check-circle"></i> Trabajo remoto</div>
-                    </div>
-                </section>
             </main>
         </div>
     </div>
 
-    <script src="js/export.js"></script>
+    <script src="js/vendor/html2canvas.min.js" defer></script>
+    <script src="js/export.js" defer></script>
 </body>
 </html>

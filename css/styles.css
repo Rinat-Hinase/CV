@@ -34,16 +34,21 @@ body {
     line-height: 1.4;
 }
 
-/* === BOTÓN EXPORTAR === */
-.export-btn {
+/* === BOTONES DE EXPORTACIÓN === */
+.export-dock {
     position: fixed;
     bottom: 20px;
     right: 20px;
     display: flex;
+    gap: 10px;
+    z-index: 1000;
+}
+
+.export-btn {
+    display: flex;
     align-items: center;
     gap: 8px;
     padding: 12px 20px;
-    background: linear-gradient(135deg, #dc2626, #b91c1c);
     color: white;
     border: none;
     border-radius: 50px;
@@ -51,14 +56,89 @@ body {
     font-size: 14px;
     font-weight: 600;
     cursor: pointer;
-    box-shadow: 0 4px 15px rgba(220, 38, 38, 0.4);
-    transition: all 0.3s ease;
-    z-index: 1000;
+    transition: transform 0.2s ease, box-shadow 0.2s ease, opacity 0.2s ease;
 }
 
-.export-btn:hover {
+.export-btn i {
+    font-size: 15px;
+}
+
+.export-btn--pdf {
+    background: linear-gradient(135deg, #dc2626, #b91c1c);
+    box-shadow: 0 4px 15px rgba(220, 38, 38, 0.4);
+}
+
+.export-btn--pdf:hover:not(:disabled) {
     transform: translateY(-2px);
     box-shadow: 0 6px 20px rgba(220, 38, 38, 0.5);
+}
+
+.export-btn--png {
+    background: linear-gradient(135deg, var(--color-primary), var(--color-accent));
+    box-shadow: 0 4px 15px rgba(59, 130, 246, 0.4);
+}
+
+.export-btn--png:hover:not(:disabled) {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(59, 130, 246, 0.5);
+}
+
+.export-btn:focus-visible {
+    outline: 3px solid #fbbf24;
+    outline-offset: 2px;
+}
+
+.export-btn:disabled {
+    cursor: progress;
+    opacity: 0.75;
+}
+
+/* Mientras se genera el PNG el icono gira */
+.export-btn.is-busy i {
+    animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
+
+/* === TOAST === */
+.toast {
+    position: fixed;
+    bottom: 80px;
+    right: 20px;
+    max-width: 320px;
+    padding: 12px 18px;
+    border-radius: 10px;
+    background: #1e293b;
+    color: #f1f5f9;
+    font-size: 13px;
+    font-weight: 500;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+    opacity: 0;
+    transform: translateY(10px);
+    pointer-events: none;
+    transition: opacity 0.25s ease, transform 0.25s ease;
+    z-index: 1001;
+}
+
+.toast.is-visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.toast--success { background: #15803d; }
+.toast--error   { background: #b91c1c; }
+
+@media (prefers-reduced-motion: reduce) {
+    .export-btn,
+    .toast {
+        transition: none;
+    }
+
+    .export-btn.is-busy i {
+        animation: none;
+    }
 }
 
 /* === PÁGINA A4 === */
@@ -92,9 +172,9 @@ body {
 }
 
 .profile-photo {
-    width: 38mm;
-    height: 38mm;
-    border-radius: 50%;
+    width: 35mm;
+    height: 35mm;
+    border-radius: 2mm;
     border: 2.5px solid var(--color-accent);
     object-fit: cover;
     display: block;
@@ -103,18 +183,24 @@ body {
 }
 
 .sidebar-section {
-    margin-bottom: 6mm;
+    margin-bottom: 4mm;
     flex-shrink: 0;
 }
 
+/* El margen de la última sección empujaba el padding inferior fuera de la
+   página, marcando un desbordamiento de medio milímetro que no era real. */
+.sidebar-section:last-child,
+.soft-skill-item:last-child,
+.skill-category:last-child {
+    margin-bottom: 0;
+}
+
 .sidebar-title {
-    font-size: 0.8rem;
-    text-transform: uppercase;
-    letter-spacing: 0.08em;
-    color: var(--color-accent);
-    margin-bottom: 3mm;
-    font-weight: 600;
-    border-bottom: 1px solid rgba(14, 165, 233, 0.3);
+    font-size: 1.05rem;
+    color: #f1f5f9;
+    margin-bottom: 2.5mm;
+    font-weight: 700;
+    border-bottom: 1px solid rgba(148, 163, 184, 0.35);
     padding-bottom: 1.5mm;
 }
 
@@ -137,20 +223,33 @@ body {
     margin-top: 0.5mm;
 }
 
-.contact-item span {
+.contact-item span,
+.contact-item a {
     word-break: break-word;
+}
+
+/* Los datos de contacto son enlaces reales (mailto:, tel:, perfiles) pero
+   deben verse como texto plano: en papel un subrayado azul solo estorba. */
+.contact-item a {
+    color: inherit;
+    text-decoration: none;
+}
+
+.contact-item a:hover {
+    color: var(--color-accent);
+    text-decoration: underline;
 }
 
 /* === SKILLS === */
 .skill-category {
-    margin-bottom: 4mm;
+    margin-bottom: 2.5mm;
 }
 
 .skill-category-title {
-    font-size: 0.75rem;
+    font-size: 0.8rem;
     font-weight: 600;
-    color: #e2e8f0;
-    margin-bottom: 2mm;
+    color: var(--color-accent);
+    margin-bottom: 1.8mm;
 }
 
 .skill-tags {
@@ -210,45 +309,49 @@ body {
     flex-shrink: 0;
 }
 
+/* Texto sólido, no degradado: el degradado sobre texto es el detalle que más
+   envejece el diseño, y además html2canvas no sabe pintarlo. */
 .name {
-    font-size: 2.6rem;
+    font-size: 2.7rem;
     font-weight: 700;
-    background: linear-gradient(135deg, var(--color-primary), var(--color-accent));
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    background-clip: text;
+    color: #111827;
+    letter-spacing: -0.02em;
     line-height: 1.1;
 }
 
 .title {
     font-size: 1.2rem;
-    color: var(--color-text-light);
-    font-weight: 500;
-    margin-top: 2mm;
+    color: var(--color-primary);
+    font-weight: 600;
+    margin-top: 1.5mm;
 }
 
 /* === SECCIONES === */
 .section {
-    margin-bottom: 5mm;
+    margin-bottom: 6mm;
     flex-shrink: 0;
 }
 
+.section:last-child,
+.experience-item:last-child,
+.education-item:last-child {
+    margin-bottom: 0;
+}
+
+/* Título grande en caja baja y sin filete. Las mayúsculas con interletraje
+   sobre una regla de color son la marca de plantilla de hace diez años. */
 .section-title {
-    font-size: 1rem;
+    font-size: 1.35rem;
     font-weight: 700;
-    text-transform: uppercase;
-    letter-spacing: 0.02em;
     color: var(--color-primary);
-    margin-bottom: 3mm;
+    margin-bottom: 2.5mm;
     display: flex;
     align-items: center;
-    gap: 2mm;
-    border-bottom: 1.5px solid var(--color-primary);
-    padding-bottom: 1.5mm;
+    gap: 2.5mm;
 }
 
 .section-title i {
-    font-size: 1rem;
+    font-size: 1.15rem;
 }
 
 /* === PERFIL === */
@@ -263,7 +366,7 @@ body {
 .experience-item {
     position: relative;
     padding-left: 4mm;
-    margin-bottom: 3mm;
+    margin-bottom: 4.5mm;
     border-left: 2px solid var(--color-border);
 }
 
@@ -319,60 +422,29 @@ body {
 }
 
 .responsibilities li::before {
-    content: '\25B8';
+    content: '\2022';
     position: absolute;
-    left: 0;
-    color: var(--color-accent);
-    font-size: 0.75rem;
-}
-
-/* === PROYECTOS === */
-.projects-title {
-    font-size: 0.9rem;
-    font-weight: 600;
-    color: var(--color-text-dark);
-    margin: 4mm 0 3mm 0;
-    display: flex;
-    align-items: center;
-    gap: 2mm;
-}
-
-.projects-title i {
+    left: 0.5mm;
     color: var(--color-primary);
+    font-size: 1rem;
+    line-height: 1.2;
 }
 
-.projects-grid {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 3mm;
-}
-
-.project-card {
-    background: #f8fafc;
-    border: 0.5px solid var(--color-border);
-    border-radius: 2mm;
-    padding: 3mm;
-}
-
-.project-card h4 {
-    font-size: 0.85rem;
-    font-weight: 600;
-    color: var(--color-text-dark);
-    margin-bottom: 1.5mm;
-    display: flex;
-    align-items: center;
-    gap: 2mm;
-}
-
-.project-card h4 i {
-    color: var(--color-accent);
-    font-size: 0.8rem;
-}
-
-.project-card p {
+/* Stack técnico bajo una experiencia: da el «con qué» de un vistazo sin
+   gastar una línea de bullet. */
+.tech-stack {
+    margin-top: 2mm;
+    padding-left: 4mm;
     font-size: 0.75rem;
     color: var(--color-text-light);
-    line-height: 1.4;
+    display: flex;
+    align-items: center;
+    gap: 1.5mm;
+}
+
+.tech-stack i {
+    color: var(--color-accent);
+    font-size: 0.7rem;
 }
 
 /* === EDUCACIÓN === */
@@ -413,37 +485,73 @@ body {
     display: inline-flex;
     align-items: center;
     gap: 1.5mm;
-    background: linear-gradient(135deg, #fef3c7, #fde68a);
-    color: #92400e;
+    background: #eff6ff;
+    border: 0.5px solid #bfdbfe;
+    color: #1e40af;
     padding: 1.5mm 3mm;
     border-radius: 2.5mm;
-    font-size: 0.7rem;
+    font-size: 0.75rem;
     font-weight: 500;
 }
 
 .achievement-badge i {
-    color: #f59e0b;
-    font-size: 0.65rem;
+    color: var(--color-primary);
+    font-size: 0.7rem;
 }
 
-/* === SOFT SKILLS === */
-.soft-skills-list {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 2.5mm 4mm;
-}
-
+/* === SOFT SKILLS (viven en el sidebar oscuro) === */
 .soft-skill-item {
     display: flex;
-    align-items: center;
-    gap: 2mm;
-    font-size: 0.85rem;
-    color: var(--color-text-light);
+    align-items: flex-start;
+    gap: 2.5mm;
+    margin-bottom: 2.5mm;
+    font-size: 0.8rem;
+    color: #cbd5e1;
+    line-height: 1.4;
 }
 
 .soft-skill-item i {
     color: var(--color-accent);
-    font-size: 0.7rem;
+    font-size: 0.75rem;
+    flex-shrink: 0;
+    margin-top: 0.4mm;
+}
+
+/* ============================================
+   EXPORTACIÓN A PNG
+   Estas reglas solo se aplican al clon que html2canvas monta fuera de
+   pantalla (js/export.js le pone .png-export al <html>). Nunca afectan
+   a lo que ves ni a lo que se imprime.
+   ============================================ */
+
+/* Fuerza el layout A4 aunque exportes desde un móvil, donde la media query
+   de 900px habría apilado el sidebar sobre el contenido. */
+.png-export body {
+    background: #ffffff !important;
+}
+
+.png-export .cv-container {
+    width: var(--page-width) !important;
+    height: var(--page-height) !important;
+    margin: 0 !important;
+    box-shadow: none !important;
+    flex-direction: row !important;
+}
+
+.png-export .cv-layout {
+    flex-direction: row !important;
+}
+
+.png-export .sidebar {
+    width: var(--sidebar-width) !important;
+    height: var(--page-height) !important;
+    padding: 8mm 5mm !important;
+}
+
+.png-export .main-content {
+    width: var(--main-width) !important;
+    height: var(--page-height) !important;
+    padding: 8mm 7mm 6mm 7mm !important;
 }
 
 /* ============================================
@@ -483,6 +591,17 @@ body {
     .no-print {
         display: none !important;
     }
+
+    /* Los enlaces del sidebar siguen siendo clicables en el PDF, pero se
+       imprimen como texto normal, sin subrayado ni la URL entre paréntesis. */
+    .contact-item a {
+        color: inherit !important;
+        text-decoration: none !important;
+    }
+
+    .contact-item a::after {
+        content: none !important;
+    }
 }
 
 /* === RESPONSIVE WEB === */
@@ -510,7 +629,13 @@ body {
         padding: 20px;
     }
 
-    .export-btn span {
-        display: none;
+    .export-dock {
+        bottom: 14px;
+        right: 14px;
+        gap: 8px;
+    }
+
+    .export-btn {
+        padding: 12px 16px;
     }
 }
