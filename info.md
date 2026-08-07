@@ -86,7 +86,7 @@ Ganador de competencias de programación y hackathons.
 ### Desarrollador Full Stack  
 **Techtivitys**  
 📅 Julio 2026 – Presente  
-🌐 Modalidad: Remoto  
+🏢 Modalidad: Presencial — Zamora, Michoacán  
 
 **Responsabilidades y logros:**
 - Desarrollo de **Coolerbonum**, plataforma multi-sucursal que cubre la operación completa de cámaras frías de fruta: recepción, tarimas, etapas de frío, embarque y cobranza, con trazabilidad y firmas.

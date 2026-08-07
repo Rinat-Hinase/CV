@@ -26,7 +26,7 @@ Desarrollador Full Stack con más de 3 años de experiencia acumulada construyen
 ## EXPERIENCIA LABORAL
 
 ### Desarrollador Full Stack
-**Techtivitys** | Julio 2026 - Presente | Remoto
+**Techtivitys** | Julio 2026 - Presente | Presencial — Zamora, Michoacán
 
 Desarrollo de **Coolerbonum**, el sistema operativo de una planta de frío: recibe, mueve, embala, embarca y cobra fruta con contratos, roles y candados de negocio. Multi-sucursal (varios coolers).
 
